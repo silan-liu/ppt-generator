@@ -1,0 +1,27 @@
+{
+  "name": "ppt-generator",
+  "version": "0.1.0",
+  "description": "Minimalist Markdown to self-contained HTML slides generator with pluggable CSS themes",
+  "type": "module",
+  "bin": {
+    "md2slides": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test",
+    "showcase": "npm run build && node dist/cli.js examples/showcase.md --all-themes -o output",
+    "to-html": "node scripts/to-html.mjs",
+    "check-deck": "node scripts/check-deck.mjs",
+    "to-pdf": "node scripts/to-pdf.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  }
+}

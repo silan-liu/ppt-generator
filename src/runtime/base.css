@@ -1,0 +1,499 @@
+/* ==========================================================================
+   Theme Contract & Fixed 1280x720 Stage Base Styles
+   主题只需覆写 :root 变量与 .slide.is-* 装饰样式，无需改动基础缩放与打印规则
+   ========================================================================== */
+
+:root {
+  --slide-w: 1280px;
+  --slide-h: 720px;
+
+  --bg-outer: #e5e7eb;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-border: #e2e8f0;
+
+  --text: #111827;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+
+  --code-bg: #f1f5f9;
+  --code-text: #0f172a;
+
+  --font-display: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --radius: 12px;
+  --pad-x: 84px;
+  --pad-y: 64px;
+  --shadow-stage: 0 24px 64px rgba(15, 23, 42, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-outer);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#stage {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg-outer);
+}
+
+#deck {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: var(--shadow-stage);
+  transform-origin: center center;
+  transform: scale(var(--scale, 1));
+}
+
+/* Slides */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: var(--pad-y) var(--pad-x) 74px;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.slide.is-active {
+  display: flex;
+}
+
+/* Typography Defaults */
+.slide h1,
+.slide h2,
+.slide h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.slide h1 {
+  font-size: 58px;
+  font-weight: 700;
+}
+
+.slide h2 {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.slide h3 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.slide p {
+  margin: 0 0 18px;
+  font-size: 24px;
+  line-height: 1.6;
+}
+
+.slide p:last-child {
+  margin-bottom: 0;
+}
+
+.slide strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.slide em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.slide a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* Lists */
+.slide ul,
+.slide ol {
+  margin: 0 0 20px;
+  padding-left: 1.35em;
+  font-size: 24px;
+  line-height: 1.65;
+}
+
+.slide li {
+  margin-bottom: 12px;
+}
+
+.slide li:last-child {
+  margin-bottom: 0;
+}
+
+.slide li::marker {
+  color: var(--accent);
+}
+
+/* Blockquote */
+.slide blockquote {
+  margin: 0 0 22px;
+  padding: 18px 26px;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.slide blockquote p {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.6;
+}
+
+/* Code */
+.slide code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--code-text);
+}
+
+.slide pre {
+  margin: 0 0 20px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  border: 1px solid var(--surface-border);
+  overflow: hidden;
+}
+
+.slide pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Tables */
+.slide table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 22px;
+  font-size: 20px;
+  line-height: 1.5;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.slide th,
+.slide td {
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.slide th {
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.slide tr:last-child td {
+  border-bottom: none;
+}
+
+/* Images */
+.slide img {
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+  border-radius: var(--radius);
+}
+
+/* ==========================================================================
+   Semantic Layouts
+   ========================================================================== */
+
+.slide-header {
+  margin-bottom: 32px;
+  flex-shrink: 0;
+}
+
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+/* Cover */
+.slide.is-cover {
+  justify-content: center;
+}
+
+.slide.is-cover .slide-inner {
+  max-width: 1080px;
+}
+
+.slide.is-cover h1 {
+  margin-bottom: 24px;
+}
+
+.slide.is-cover p {
+  font-size: 28px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.slide-meta {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.meta-sep {
+  opacity: 0.45;
+}
+
+/* Section Divider */
+.slide.is-section {
+  justify-content: center;
+}
+
+.slide.is-section .slide-inner {
+  max-width: 920px;
+}
+
+.slide.is-section h2 {
+  font-size: 54px;
+  margin-bottom: 18px;
+}
+
+.slide.is-section p {
+  font-size: 24px;
+  color: var(--text-muted);
+}
+
+/* Center Emphasis */
+.slide.is-center {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.slide.is-center .slide-inner {
+  max-width: 920px;
+}
+
+.slide.is-center h2 {
+  font-size: 52px;
+  margin-bottom: 22px;
+}
+
+.slide.is-center p {
+  font-size: 28px;
+  color: var(--text-muted);
+}
+
+/* Quote */
+.slide.is-quote {
+  justify-content: center;
+}
+
+.slide.is-quote .slide-inner {
+  max-width: 960px;
+}
+
+.slide.is-quote blockquote {
+  border-left: 5px solid var(--accent);
+  background: transparent;
+  padding: 8px 0 8px 34px;
+  border-radius: 0;
+  margin-bottom: 24px;
+}
+
+.slide.is-quote blockquote p {
+  font-size: 38px;
+  line-height: 1.48;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.slide.is-quote .slide-inner > p {
+  padding-left: 39px;
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+/* Split (Text + Media) */
+.slide-split-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+  min-height: 0;
+}
+
+.slide-text {
+  min-width: 0;
+}
+
+.slide-media-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.slide-media {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide-media img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+}
+
+.slide-media figcaption {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Deck Chrome (Title Mark, Counter, Progress Bar)
+   ========================================================================== */
+
+.deck-chrome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  padding: 0 var(--pad-x) 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.deck-title-mark,
+.deck-counter {
+  font-size: 14px;
+  color: var(--text-muted);
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--surface-border);
+}
+
+.deck-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+}
+
+#deck.is-ready .deck-progress-bar {
+  transition: width 180ms ease;
+}
+
+/* ==========================================================================
+   Print / Export to 16:9 PDF
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #stage {
+    width: 1280px;
+    height: auto;
+    overflow: visible;
+    display: block;
+    background: var(--bg);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #deck {
+    width: 1280px;
+    height: auto;
+    transform: none !important;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .slide {
+    position: relative;
+    display: flex !important;
+    width: 1280px;
+    height: 720px;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .slide:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .deck-chrome {
+    display: none;
+  }
+}

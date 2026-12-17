@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Theme: Minimal Light (极简留白 / Apple Keynote + Swiss Grid)
+   气质：克制、呼吸感强、纯白纸面与冷静钴蓝点缀，适合通用分享与产品复盘
+   ========================================================================== */
+
+:root {
+  --bg-outer: #ebedf0;
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --surface-border: #e5e7eb;
+
+  --text: #111827;
+  --text-muted: #6b7280;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+
+  --code-bg: #f3f4f6;
+  --code-text: #1f2937;
+
+  --font-display: "SF Pro Display", "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --font-body: "SF Pro Text", "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --radius: 14px;
+  --pad-x: 92px;
+  --pad-y: 68px;
+}
+
+.slide.is-cover {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+}
+
+.slide.is-cover .slide-inner::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  margin-bottom: 32px;
+}
+
+.slide.is-cover h1 {
+  font-size: 60px;
+  letter-spacing: -0.03em;
+}
+
+.slide.is-section {
+  background: #f8fafc;
+}
+
+.slide.is-section h2 {
+  position: relative;
+  padding-left: 26px;
+}
+
+.slide.is-section h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.slide-header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.slide-media img {
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.slide table {
+  border: 1px solid var(--surface-border);
+}
+
+.slide blockquote {
+  background: var(--accent-soft);
+}

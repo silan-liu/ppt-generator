@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Theme: Ink Paper (东方素宣 / 现代书卷极简)
+   气质：素白宣纸底色、松烟墨字、克制朱砂印章点缀与经典书籍三线表，适合思想表达与人文分享
+   ========================================================================== */
+
+:root {
+  --bg-outer: #e5e2da;
+  --bg: #f8f6f0;
+  --surface: #f1eee5;
+  --surface-border: #e6e1d5;
+
+  --text: #1c1b18;
+  --text-muted: #6e6a61;
+  --accent: #a83226;
+  --accent-soft: rgba(168, 50, 38, 0.07);
+
+  --code-bg: #efece3;
+  --code-text: #272520;
+
+  --font-display: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --radius: 2px;
+  --pad-x: 96px;
+  --pad-y: 68px;
+  --shadow-stage: 0 20px 56px rgba(28, 27, 24, 0.12);
+}
+
+.slide.is-cover .slide-inner {
+  padding-left: 34px;
+  border-left: 3px solid var(--accent);
+}
+
+.slide.is-cover h1 {
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+}
+
+.slide.is-cover p {
+  font-size: 25px;
+  color: var(--text-muted);
+}
+
+.slide.is-cover .slide-meta {
+  margin-top: 38px;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+.slide.is-section .slide-inner {
+  position: relative;
+}
+
+.slide.is-section .slide-inner::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  margin-bottom: 24px;
+}
+
+.slide.is-section h2 {
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.slide-header {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.slide h2 {
+  letter-spacing: 0.02em;
+}
+
+.slide ul,
+.slide ol {
+  line-height: 1.75;
+}
+
+.slide li::marker {
+  color: var(--accent);
+}
+
+/* 书籍经典三线表 */
+.slide table {
+  border-radius: 0;
+  border-top: 1.5px solid rgba(28, 27, 24, 0.26);
+  border-bottom: 1.5px solid rgba(28, 27, 24, 0.26);
+}
+
+.slide th {
+  background: transparent;
+  font-family: var(--font-display);
+  border-bottom: 1px solid rgba(28, 27, 24, 0.18);
+}
+
+.slide td {
+  border-bottom: 1px solid rgba(28, 27, 24, 0.08);
+}
+
+.slide pre {
+  border: 1px solid var(--surface-border);
+}
+
+.slide blockquote {
+  background: transparent;
+  border-left: 3px solid var(--accent);
+  padding: 6px 0 6px 26px;
+}
+
+.slide.is-quote blockquote p {
+  font-size: 38px;
+  line-height: 1.56;
+  letter-spacing: 0.02em;
+}
+
+.slide-media img {
+  background: #fcfbf8;
+  border: 1px solid var(--surface-border);
+  padding: 14px;
+}
+
+.deck-progress {
+  height: 2px;
+  background: var(--surface-border);
+}
