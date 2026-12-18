@@ -23,6 +23,8 @@ ppt-generator/
 
 ## 核心工作流
 
+收到普通 Markdown 文章转 PPT 的请求时，先按 `workflows/article-to-slides.md` 保留原文并编排独立演示稿，再接第 2 步。下列脚本的 Markdown 输入为已分页稿。
+
 ```text
 [1] 按规范起草与分页    ->  workflows/slide-authoring.md
  |

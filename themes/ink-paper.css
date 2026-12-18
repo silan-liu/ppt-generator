@@ -20,69 +20,81 @@
   --font-display: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
   --font-body: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
   --radius: 2px;
-  --pad-x: 96px;
-  --pad-y: 68px;
+  --pad-x: 108px;
+  --pad-y: 78px;
+  --seal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='2' fill='%23a83226'/%3E%3Cpath d='M4 20V4H10V10H7M10 13V20H7V16M14 4V10H20V4H17V7M14 20V13H20V20H17V16' fill='none' stroke='%23f8f6f0' stroke-width='1.5'/%3E%3C/svg%3E");
   --shadow-stage: 0 20px 56px rgba(28, 27, 24, 0.12);
 }
 
 .slide.is-cover .slide-inner {
-  padding-left: 34px;
-  border-left: 3px solid var(--accent);
+  text-align: center;
 }
 
 .slide.is-cover h1 {
-  font-size: 58px;
+  font-size: 60px;
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.35;
   letter-spacing: 0.02em;
+  margin-bottom: 30px;
 }
 
 .slide.is-cover p {
-  font-size: 25px;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
   color: var(--text-muted);
 }
 
 .slide.is-cover .slide-meta {
-  margin-top: 38px;
+  justify-content: center;
+  margin-top: 60px;
   font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text);
   letter-spacing: 0.06em;
 }
 
-.slide.is-section .slide-inner {
-  position: relative;
+.slide.is-cover .slide-meta::after,
+.slide.is-section .slide-inner::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: var(--seal) center / contain no-repeat;
 }
 
 .slide.is-section .slide-inner::before {
-  content: "";
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .slide.is-section h2 {
   font-size: 52px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  margin-bottom: 26px;
 }
 
-.slide-header {
-  padding-bottom: 0;
-  border-bottom: none;
+.slide-header h2 {
+  font-size: 44px;
 }
 
 .slide h2 {
   letter-spacing: 0.02em;
+  line-height: 1.32;
 }
 
-.slide ul,
-.slide ol {
-  line-height: 1.75;
+/* 纯提纲页仅调整列表留白，标题沿用内容页的固定位置。 */
+.slide-body > :is(ul, ol):only-child {
+  margin-top: 12px;
+  margin-bottom: 0;
+  line-height: 1.8;
 }
 
-.slide li::marker {
-  color: var(--accent);
+.slide-body > :is(ul, ol):only-child > li + li {
+  margin-top: 22px;
+}
+
+.slide li strong {
+  font-family: var(--font-display);
+  font-size: 1.08em;
 }
 
 /* 书籍经典三线表 */
@@ -106,16 +118,57 @@
   border: 1px solid var(--surface-border);
 }
 
+.slide-body > pre:only-child {
+  margin-bottom: 0;
+}
+
+.slide-body > pre:only-child code {
+  line-height: 1.45;
+}
+
 .slide blockquote {
   background: transparent;
   border-left: 3px solid var(--accent);
   padding: 6px 0 6px 26px;
 }
 
+.slide.is-quote .slide-inner {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.slide.is-quote blockquote {
+  border-left: 0;
+  padding: 0;
+  margin-bottom: 36px;
+}
+
+.slide.is-quote blockquote:last-child {
+  margin-bottom: 0;
+}
+
+.slide.is-quote .slide-inner > blockquote:first-of-type::before {
+  content: "“";
+  display: block;
+  height: 72px;
+  margin-left: -6px;
+  font: 128px/1 Georgia, var(--font-display);
+  color: var(--accent);
+}
+
 .slide.is-quote blockquote p {
-  font-size: 38px;
-  line-height: 1.56;
+  font-size: 40px;
+  line-height: 1.68;
   letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.slide.is-quote .slide-inner > p {
+  padding-left: 0;
+  text-align: right;
+  font-family: var(--font-display);
+  color: var(--accent);
+  letter-spacing: 0.06em;
 }
 
 .slide-media img {

@@ -122,11 +122,10 @@ test("listThemes and resolveTheme handle built-in, custom path, and missing them
   const themes = listThemes();
   assert.ok(themes.includes("minimal-light"));
   assert.ok(themes.includes("ink-paper"));
-  assert.ok(themes.includes("dark-tech"));
-  assert.ok(themes.includes("midnight-amber"));
+  assert.ok(themes.includes("pine-journal"));
 
-  const builtIn = resolveTheme("dark-tech");
-  assert.equal(builtIn.name, "dark-tech");
+  const builtIn = resolveTheme("pine-journal");
+  assert.equal(builtIn.name, "pine-journal");
   assert.match(builtIn.css, /--bg:/);
 
   assert.throws(() => resolveTheme("nonexistent-style"), /未找到内置主题/);
@@ -159,7 +158,12 @@ test("buildHtml produces self-contained HTML and CLI compiles all themes", () =>
       { encoding: "utf-8" },
     );
 
-    for (const name of ["minimal-light", "ink-paper", "dark-tech", "midnight-amber"]) {
+    const themes = listThemes();
+    assert.deepEqual(
+      fs.readdirSync(tmpOut).sort(),
+      themes.map((name) => `showcase-${name}.html`).sort(),
+    );
+    for (const name of themes) {
       const outFile = path.join(tmpOut, `showcase-${name}.html`);
       assert.ok(fs.existsSync(outFile), `Expected ${outFile} to exist`);
       const content = fs.readFileSync(outFile, "utf-8");

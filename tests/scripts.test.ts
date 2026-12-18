@@ -114,16 +114,16 @@ test("to-html script builds single file cleanly", () => {
         "scripts/to-html.mjs",
         "examples/showcase.md",
         "--theme",
-        "midnight-amber",
+        "pine-journal",
         "-o",
         outFile,
       ],
       { encoding: "utf-8" },
     );
-    assert.match(stdout, /主题: midnight-amber/);
+    assert.match(stdout, /主题: pine-journal/);
     assert.ok(fs.existsSync(outFile));
     const html = fs.readFileSync(outFile, "utf-8");
-    assert.match(html, /data-theme="midnight-amber"/);
+    assert.match(html, /data-theme="pine-journal"/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

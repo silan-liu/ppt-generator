@@ -1,0 +1,146 @@
+/* Pine Journal | 松林志
+   米白书页、松绿衬线标题，配图由文稿提供。 */
+:root {
+  --bg-outer: #d5d9cd;
+  --bg: #f8f5e9;
+  --surface: #e8ecdf;
+  --surface-border: #c6cfbf;
+  --text: #243d33;
+  --text-muted: #516657;
+  --accent: #22644c;
+  --accent-soft: #e5ecde;
+  --code-bg: #e4e9db;
+  --code-text: #174834;
+  --pine: #103f34;
+
+  --font-display: Georgia, "Songti SC", "Noto Serif SC", "STSong", serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --radius: 2px;
+  --pad-x: 82px;
+  --pad-y: 64px;
+  --shadow-stage: 0 20px 64px rgba(16, 63, 52, 0.18);
+}
+
+.slide h1,
+.slide h2,
+.slide h3,
+.slide strong {
+  color: var(--pine);
+}
+
+.slide h2 {
+  font-size: 44px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.slide.is-cover h1 {
+  font-size: 62px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-bottom: 32px;
+  overflow-wrap: anywhere;
+}
+
+.slide.is-cover p {
+  font-size: 24px;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.slide-meta {
+  font: 20px var(--font-display);
+  color: var(--pine);
+  letter-spacing: 0.03em;
+}
+
+.slide.is-section h2 {
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+
+.slide-header {
+  margin-bottom: 38px;
+}
+
+.slide-body > ul:only-child {
+  margin-top: 32px;
+  line-height: 1.75;
+}
+
+.slide-body > ul:only-child > li + li,
+.slide-text > ul > li + li {
+  margin-top: 22px;
+}
+
+.slide ul > li::marker {
+  content: "◆  ";
+  font-size: 0.65em;
+}
+
+.slide th,
+.slide pre {
+  background: var(--pine);
+  color: var(--bg);
+}
+
+.slide pre code,
+.slide th :is(strong, em, a) {
+  color: inherit;
+}
+
+.slide-body > pre:only-child {
+  margin-bottom: 0;
+}
+
+.slide-body > pre:only-child code {
+  line-height: 1.45;
+}
+
+.slide th {
+  font: bold 22px var(--font-display);
+}
+
+.slide td:first-child {
+  font-weight: 600;
+}
+
+.slide tr:nth-child(even) td {
+  background: var(--surface);
+}
+
+.slide-media figcaption {
+  font: 18px var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+.slide.is-quote .slide-inner {
+  margin-inline: auto;
+  max-width: 890px;
+}
+
+.slide.is-quote blockquote {
+  padding: 0;
+  border: 0;
+  color: var(--pine);
+}
+
+.slide.is-quote blockquote::before {
+  content: "“";
+  display: block;
+  height: 76px;
+  margin-left: -6px;
+  font: 128px/1 Georgia, serif;
+  color: #ad7025;
+}
+
+.slide.is-quote blockquote p {
+  font-size: 42px;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.slide.is-quote .slide-inner > p {
+  padding: 0;
+  margin-top: 32px;
+}

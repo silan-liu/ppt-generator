@@ -2,6 +2,12 @@
 
 本目录沉淀本项目的标准制作流程与写作规范，供人与 AI 共同遵守。
 
+## 从哪里开始
+
+手里只有普通文章、读书笔记或产品方案时，先按[普通 Markdown 转演示文稿](article-to-slides.md)保留原文、提炼观点、生成独立的 `slides.md`，再接下方第 2 步。可以对照[原文](../examples/knowledge-base/original.md)和[演示稿](../examples/knowledge-base/slides.md)查看同一篇文章如何拆成 10 页。
+
+直接起草幻灯片时从第 1 步开始。已有分页稿时从第 2 步开始。下文的 `<input.md>` 均指已分页的演示稿。
+
 ## 标准 4 步闭环
 
 ```text
