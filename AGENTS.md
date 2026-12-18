@@ -41,6 +41,7 @@ ppt-generator/
 ## 文档入口
 
 - 项目说明与使用手册：`README.md`
+- 现行系统架构、模块边界与扩展约定：`docs/architecture/overview.md`
 - 当前进度与验证快照：`ROADMAP.md`
 - 写作规范与制作流程总入口：`workflows/README.md`
 - Phase 1 设计方案：`docs/plans/2026-12-17-md-to-html-slides-design.md`

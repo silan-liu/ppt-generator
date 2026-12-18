@@ -4,7 +4,7 @@
 
 ## 核心功能
 
-- **单文件离线放映**：输出自包含 `.html` 文件（CSS 与原生 JS 全内联），无需后端服务，双击即可全屏演示。
+- **离线放映**：HTML 内嵌基础样式、主题 CSS 和原生播放器，双击即可放映。文稿图片仍按路径加载，分享时请保留本地图片的相对路径，或直接发送 PDF。
 - **纯 CSS 风格资产库**：`themes/` 下每个 `.css` 文件即一套独立风格，目前内置 3 套风格，支持一键换肤或批量渲染对比。
 - **固定 16:9 画布缩放**：按 `1280×720` 逻辑画布等比缩放适配任意屏幕。
 - **规范化脚本闭环**：内置 `check-deck`（语法、配图与密度检查）、`to-html`（自动编译转 HTML）与 `to-pdf`（调用本机 Chrome 一键导出 16:9 PDF）。
@@ -62,7 +62,8 @@ node scripts/to-html.mjs --list-themes
 
 ## 相关文档
 
+- [系统架构、版式推断与主题扩展](docs/architecture/overview.md)
 - [写作规范与 4 步制作流程](workflows/README.md)
 - [写法、分页语法与防爆版规范](workflows/slide-authoring.md)
 - [项目进度与验证](ROADMAP.md)
-- [设计方案（极简风格资产版）](docs/plans/2026-12-17-md-to-html-slides-design.md)
+- [Phase 1 初始设计方案](docs/plans/2026-12-17-md-to-html-slides-design.md)
